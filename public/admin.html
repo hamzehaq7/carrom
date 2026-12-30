@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Carrom Night Dubai</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5dc;
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-reset {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #c82333;
+        }
+
+        .btn-advance {
+            background: #28a745;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-advance:hover {
+            background: #218838;
+        }
+
+        .btn-test {
+            background: #ffc107;
+            color: #333;
+            margin-left: 10px;
+        }
+
+        .btn-test:hover {
+            background: #e0a800;
+        }
+
+        .boards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
+            flex: 1;
+            align-content: center;
+            width: 100%;
+        }
+
+        .board-card {
+            background: transparent;
+            border-radius: 16px;
+            padding: 20px;
+            color: #333;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .board-number {
+            font-size: 22px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .player-count {
+            background: #ff9a56;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .table-visual {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .table-image {
+            width: 400px;
+            height: 400px;
+            object-fit: contain;
+        }
+
+        .table-number-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 64px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+            pointer-events: none;
+        }
+
+        .player-names {
+            margin-top: 50px;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .player-names-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .no-players {
+            color: #999;
+            font-style: italic;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .table-selector {
+            margin-bottom: 20px;
+        }
+
+        .table-selector label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .table-selector select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding-top: 15px;
+        }
+
+        .btn-confirm {
+            background: #28a745;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            flex: 1;
+        }
+
+        .btn-confirm:hover {
+            background: #218838;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            flex: 1;
+        }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+        }
+
+        .total {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .match-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .match-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+
+        .match-players {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .player {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #ddd;
+            transition: all 0.2s;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .player:hover {
+            border-color: #28a745;
+        }
+
+        .player.selected {
+            border-color: #28a745;
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .vs {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6c757d;
+        }
+
+        .podium-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .podium-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        .podium-names {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 10%;
+        }
+
+        .podium-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            max-width: 100px;
+            word-wrap: break-word;
+        }
+
+        .total strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>Carrom Night Admin - Dubai</h1>
+            <p style="color: #666; margin-top: 5px;">Table Assignments (5 seats per table) • Match Rules: First to 2 wins or 5-minute time limit</p>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn btn-reset" onclick="showResetOptions()">Reset</button>
+            <button class="btn btn-advance" onclick="advanceStage()">Advance</button>
+        </div>
+    </div>
+
+    <div class="boards-grid" id="boardsGrid"></div>
+
+    <p class="total">Total Players: <strong id="totalPlayers">0</strong></p>
+
+    <!-- Advance Modal -->
+    <div class="modal" id="advanceModal">
+        <div class="modal-content">
+            <div class="modal-header">Select Winners for Next Round</div>
+            <div id="tableSelectors"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeAdvanceModal()">Cancel</button>
+                <button class="btn-confirm" onclick="confirmAdvance()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Matches Modal -->
+    <div class="modal" id="matchModal">
+        <div class="modal-content">
+            <div class="modal-header">Quarterfinal Matches</div>
+            <div id="matchList"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeMatchModal()" style="flex: 1;">Cancel</button>
+                <button class="btn-confirm" onclick="proceedToSemifinals()" style="flex: 1;">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finalist Modal -->
+    <div class="modal" id="finalistModal">
+        <div class="modal-content">
+            <div class="modal-header">Final Match</div>
+            <div id="finalistList"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeFinalistModal()" style="flex: 1;">Cancel</button>
+                <button class="btn-confirm" onclick="proceedToChampion()" style="flex: 1;">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Semifinal Modal -->
+    <div class="modal" id="semifinalModal">
+        <div class="modal-content">
+            <div class="modal-header">Semifinal Matches</div>
+            <div id="semifinalList"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="closeSemifinalModal()" style="flex: 1;">Cancel</button>
+                <button class="btn-confirm" onclick="proceedToFinals()" style="flex: 1;">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Champion Modal -->
+    <div class="modal" id="championModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">🏆 Final Results</div>
+            <div id="championList"></div>
+            <div class="modal-buttons">
+                <button class="btn-confirm" onclick="closeChampionModal()" style="flex: 1;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Options Modal -->
+    <div class="modal" id="resetModal">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">Choose an Action</div>
+            <div class="modal-buttons" style="flex-direction: column;">
+                <button class="btn-reset" onclick="resetData()" style="width: 100%;">Reset All Data</button>
+                <button class="btn-test" onclick="loadTestUsers()" style="width: 100%; margin-left: 0; margin-top: 10px;">Load Test Users</button>
+                <button class="btn-cancel" onclick="closeResetModal()" style="width: 100%; margin-top: 10px;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadData() {
+            try {
+                const response = await fetch('/api/players');
+                const data = await response.json();
+                currentPlayers = data.players;
+                renderBoards(data.boardCounts, data.players);
+            } catch (error) {
+                console.error('Error loading data:', error);
+            }
+        }
+
+        function renderBoards(tableCounts, players) {
+            const grid = document.getElementById('boardsGrid');
+            grid.innerHTML = '';
+
+            let total = 0;
+
+            for (let table = 1; table <= 6; table++) {
+                const tablePlayers = players.filter(p => p.board === table);
+                total += tablePlayers.length;
+
+                // Use the appropriate image based on number of players (0-5)
+                const playerCount = Math.min(tablePlayers.length, 5);
+                const tableImage = `images/table-${playerCount}new.png`;
+
+                const card = document.createElement('div');
+                card.className = 'board-card';
+                card.innerHTML = `
+                    <div class="table-visual">
+                        <img src="${tableImage}" class="table-image" alt="table with ${playerCount} players">
+                        <div class="table-number-overlay">${table}</div>
+                    </div>
+                    <div class="player-names">
+                        ${tablePlayers.length > 0
+                            ? `<p class="player-names-text">${tablePlayers.map(p => p.name).join(' - ')}</p>`
+                            : '<p class="no-players">No players yet</p>'
+                        }
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            document.getElementById('totalPlayers').textContent = total;
+        }
+
+        async function resetData() {
+            closeResetModal();
+            if (!confirm('Are you sure you want to reset all player data?')) {
+                return;
+            }
+
+            try {
+                await fetch('/api/reset', { method: 'POST' });
+                loadData();
+            } catch (error) {
+                console.error('Error resetting data:', error);
+            }
+        }
+
+        async function loadTestUsers() {
+            closeResetModal();
+            if (!confirm('This will load 40 test users. Continue?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('/test-users.txt');
+                const text = await response.text();
+                const names = text.split('\n').filter(name => name.trim());
+
+                let successCount = 0;
+                let errorCount = 0;
+
+                for (const name of names) {
+                    try {
+                        const registerResponse = await fetch('/api/register', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({ name: name.trim() })
+                        });
+
+                        if (registerResponse.ok) {
+                            successCount++;
+                        } else {
+                            errorCount++;
+                        }
+                    } catch (error) {
+                        errorCount++;
+                    }
+                }
+
+                alert(`Loaded ${successCount} test users successfully. ${errorCount} failed.`);
+                loadData();
+            } catch (error) {
+                console.error('Error loading test users:', error);
+                alert('Failed to load test users');
+            }
+        }
+
+        let currentPlayers = [];
+
+        function advanceStage() {
+            const modal = document.getElementById('advanceModal');
+            const selectorsDiv = document.getElementById('tableSelectors');
+
+            selectorsDiv.innerHTML = '';
+
+            // Create a selector for each table
+            for (let table = 1; table <= 6; table++) {
+                const tablePlayers = currentPlayers.filter(p => p.board === table);
+
+                if (tablePlayers.length === 0) {
+                    continue; // Skip empty tables
+                }
+
+                const selectorDiv = document.createElement('div');
+                selectorDiv.className = 'table-selector';
+                selectorDiv.innerHTML = `
+                    <label>Table ${table} (${tablePlayers.length} players)</label>
+                    <select id="table-${table}-winner">
+                        <option value="">-- Select winner --</option>
+                        ${tablePlayers.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+                    </select>
+                `;
+                selectorsDiv.appendChild(selectorDiv);
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeAdvanceModal() {
+            const modal = document.getElementById('advanceModal');
+            modal.style.display = 'none';
+        }
+
+        function closeMatchModal() {
+            const modal = document.getElementById('matchModal');
+            modal.style.display = 'none';
+        }
+
+        function showResetOptions() {
+            const modal = document.getElementById('resetModal');
+            modal.style.display = 'flex';
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.style.display = 'none';
+        }
+
+        async function confirmAdvance() {
+            const winners = [];
+
+            // Collect all selected winners
+            for (let table = 1; table <= 6; table++) {
+                const select = document.getElementById(`table-${table}-winner`);
+                if (select && select.value) {
+                    const playerId = parseInt(select.value);
+                    const player = currentPlayers.find(p => p.id === playerId);
+                    if (player) {
+                        winners.push(player);
+                    }
+                }
+            }
+
+            if (winners.length === 0) {
+                alert('Please select at least one winner');
+                return;
+            }
+
+            if (winners.length !== 6) {
+                alert('Please select exactly 6 winners (one from each table) for the semifinal round');
+                return;
+            }
+
+            // Shuffle winners and create 3 matches
+            const shuffled = [...winners].sort(() => Math.random() - 0.5);
+            const matches = [
+                { player1: shuffled[0], player2: shuffled[1] },
+                { player1: shuffled[2], player2: shuffled[3] },
+                { player1: shuffled[4], player2: shuffled[5] }
+            ];
+
+            try {
+                const response = await fetch('/api/advance', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ winners, matches })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMatches(matches);
+                    closeAdvanceModal();
+                } else {
+                    alert(data.error || 'Failed to advance players');
+                }
+            } catch (error) {
+                console.error('Error advancing players:', error);
+                alert('Connection error. Please try again.');
+            }
+        }
+
+        let currentMatches = [];
+
+        function showMatches(matches) {
+            const matchModal = document.getElementById('matchModal');
+            const matchList = document.getElementById('matchList');
+
+            currentMatches = matches.map((match, index) => ({
+                ...match,
+                winner: null
+            }));
+
+            matchList.innerHTML = currentMatches.map((match, index) => `
+                <div class="match-card">
+                    <div class="match-number">Match ${index + 1}</div>
+                    <div class="match-players">
+                        <div class="player" onclick="selectWinner(${index}, 0)" id="match-${index}-player-0">
+                            ${match.player1.name}
+                        </div>
+                        <span class="vs">VS</span>
+                        <div class="player" onclick="selectWinner(${index}, 1)" id="match-${index}-player-1">
+                            ${match.player2.name}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            matchModal.style.display = 'flex';
+        }
+
+        function selectWinner(matchIndex, playerIndex) {
+            // Clear previous selection for this match
+            const player0 = document.getElementById(`match-${matchIndex}-player-0`);
+            const player1 = document.getElementById(`match-${matchIndex}-player-1`);
+
+            player0.classList.remove('selected');
+            player1.classList.remove('selected');
+
+            // Select new winner
+            const selectedPlayer = document.getElementById(`match-${matchIndex}-player-${playerIndex}`);
+            selectedPlayer.classList.add('selected');
+
+            // Store winner
+            currentMatches[matchIndex].winner = playerIndex === 0
+                ? currentMatches[matchIndex].player1
+                : currentMatches[matchIndex].player2;
+        }
+
+        async function proceedToSemifinals() {
+            const winners = currentMatches.map(m => m.winner).filter(w => w !== null);
+
+            if (winners.length !== 3) {
+                alert('Please select a winner for all 3 matches');
+                return;
+            }
+
+            // Get all losers
+            const losers = currentMatches.map((match, index) => ({
+                player: match.player1 === match.winner ? match.player2 : match.player1,
+                matchIndex: index
+            }));
+
+            // Randomly select one winner to be matched with a lucky loser
+            const luckyWinnerIndex = Math.floor(Math.random() * 3);
+            const luckyWinner = winners[luckyWinnerIndex];
+
+            // Select a random loser, but not from the same match as the lucky winner
+            const eligibleLosers = losers.filter(l => l.matchIndex !== luckyWinnerIndex);
+            const luckyLoser = eligibleLosers[Math.floor(Math.random() * eligibleLosers.length)];
+
+            // Create semifinal matches
+            const otherWinners = winners.filter((_, index) => index !== luckyWinnerIndex);
+            const semifinalMatches = [
+                { player1: otherWinners[0], player2: otherWinners[1] },
+                { player1: luckyWinner, player2: luckyLoser.player }
+            ];
+
+            showSemifinalMatches(semifinalMatches);
+        }
+
+        function showSemifinalMatches(matches) {
+            const semifinalModal = document.getElementById('semifinalModal');
+            const semifinalList = document.getElementById('semifinalList');
+
+            currentSemifinalMatches = matches.map((match, index) => ({
+                ...match,
+                winner: null
+            }));
+
+            semifinalList.innerHTML = currentSemifinalMatches.map((match, index) => `
+                <div class="match-card">
+                    <div class="match-number">Semifinal ${index + 1}</div>
+                    <div class="match-players">
+                        <div class="player" onclick="selectSemifinalWinner(${index}, 0)" id="semifinal-${index}-player-0">
+                            ${match.player1.name}
+                        </div>
+                        <span class="vs">VS</span>
+                        <div class="player" onclick="selectSemifinalWinner(${index}, 1)" id="semifinal-${index}-player-1">
+                            ${match.player2.name}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            semifinalModal.style.display = 'flex';
+            closeMatchModal();
+        }
+
+        let currentSemifinalMatches = [];
+        let semifinalLosers = [];
+
+        function selectSemifinalWinner(matchIndex, playerIndex) {
+            const player0 = document.getElementById(`semifinal-${matchIndex}-player-0`);
+            const player1 = document.getElementById(`semifinal-${matchIndex}-player-1`);
+
+            player0.classList.remove('selected');
+            player1.classList.remove('selected');
+
+            const selectedPlayer = document.getElementById(`semifinal-${matchIndex}-player-${playerIndex}`);
+            selectedPlayer.classList.add('selected');
+
+            currentSemifinalMatches[matchIndex].winner = playerIndex === 0
+                ? currentSemifinalMatches[matchIndex].player1
+                : currentSemifinalMatches[matchIndex].player2;
+        }
+
+        async function proceedToFinals() {
+            const winners = currentSemifinalMatches.map(m => m.winner).filter(w => w !== null);
+
+            if (winners.length !== 2) {
+                alert('Please select a winner for both semifinal matches');
+                return;
+            }
+
+            // Track semifinal losers for 3rd place
+            semifinalLosers = currentSemifinalMatches.map((match, index) => {
+                const loser = match.player1 === match.winner ? match.player2 : match.player1;
+                return { player: loser, matchIndex: index };
+            });
+
+            showFinals(winners);
+        }
+
+        function showFinals(finalists) {
+            const finalistModal = document.getElementById('finalistModal');
+            const finalistList = document.getElementById('finalistList');
+
+            currentFinals = {
+                player1: finalists[0],
+                player2: finalists[1],
+                winner: null
+            };
+
+            finalistList.innerHTML = `
+                <div class="match-card">
+                    <div class="match-number">Final</div>
+                    <div class="match-players">
+                        <div class="player" onclick="selectFinalWinner(0)" id="final-player-0">
+                            ${finalists[0].name}
+                        </div>
+                        <span class="vs">VS</span>
+                        <div class="player" onclick="selectFinalWinner(1)" id="final-player-1">
+                            ${finalists[1].name}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            finalistModal.style.display = 'flex';
+            closeSemifinalModal();
+        }
+
+        let currentFinals = {};
+
+        function selectFinalWinner(playerIndex) {
+            const player0 = document.getElementById('final-player-0');
+            const player1 = document.getElementById('final-player-1');
+
+            player0.classList.remove('selected');
+            player1.classList.remove('selected');
+
+            const selected = document.getElementById(`final-player-${playerIndex}`);
+            selected.classList.add('selected');
+
+            currentFinals.winner = playerIndex === 0 ? currentFinals.player1 : currentFinals.player2;
+        }
+
+        function proceedToChampion() {
+            const champion = currentFinals.winner;
+            if (!champion) {
+                alert('Please select the champion');
+                return;
+            }
+
+            const runnerUp = currentFinals.player1 === champion ? currentFinals.player2 : currentFinals.player1;
+
+            // Randomly select a semifinal loser for 3rd place
+            const thirdPlace = semifinalLosers[Math.floor(Math.random() * semifinalLosers.length)].player;
+
+            showPodium(champion, runnerUp, thirdPlace);
+        }
+
+        function showPodium(champion, runnerUp, thirdPlace) {
+            const championModal = document.getElementById('championModal');
+            const championList = document.getElementById('championList');
+
+            championList.innerHTML = `
+                <div class="podium-container">
+                    <img src="images/podium.png" class="podium-image" alt="podium">
+                    <div class="podium-names">
+                        <div class="podium-name third">${thirdPlace.name}</div>
+                        <div class="podium-name second">${runnerUp.name}</div>
+                        <div class="podium-name first">${champion.name}</div>
+                    </div>
+                </div>
+            `;
+
+            championModal.style.display = 'flex';
+            closeFinalistModal();
+        }
+
+        function closeFinalistModal() {
+            const modal = document.getElementById('finalistModal');
+            modal.style.display = 'none';
+        }
+
+        function closeChampionModal() {
+            const modal = document.getElementById('championModal');
+            modal.style.display = 'none';
+        }
+
+        function closeSemifinalModal() {
+            const modal = document.getElementById('semifinalModal');
+            modal.style.display = 'none';
+        }
+
+        function closeFinalistModal() {
+            const modal = document.getElementById('finalistModal');
+            modal.style.display = 'none';
+        }
+
+        // Load data every 2 seconds
+        loadData();
+        setInterval(loadData, 2000);
+    </script>
+</body>
+</html>

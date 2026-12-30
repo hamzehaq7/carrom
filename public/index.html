@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devin Local Dubai: Carrom Bot Night</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Seat otter stickers */
+        .seat-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .seat-otter {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .seat-otter img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .seat-name {
+            position: absolute;
+            background: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            white-space: nowrap;
+        }
+
+        .seat-otter.entering {
+            transform: scale(0);
+        }
+
+        .seat-otter.active {
+            transform: scale(1);
+        }
+
+        /* Position seats around the seat container */
+        .seat-otter:nth-child(1) {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .seat-otter:nth-child(2) {
+            top: 25%;
+            right: 0;
+        }
+
+        .seat-otter:nth-child(3) {
+            bottom: 0;
+            right: 20%;
+        }
+
+        .seat-otter:nth-child(4) {
+            bottom: 0;
+            left: 20%;
+        }
+
+        .seat-otter:nth-child(5) {
+            top: 25%;
+            left: 0;
+        }
+
+        /* Trickling otter stickers */
+        .otter-sticker {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: trickle linear infinite;
+            z-index: 0;
+        }
+
+        .otter-sticker img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @keyframes trickle {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .otter-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: #ff9a56;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid #000;
+            overflow: hidden;
+        }
+
+        .otter-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            color: #1a1a2e;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff9a56;
+        }
+
+        input:disabled {
+            background: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff9a56;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover:not(:disabled) {
+            background: #ff8333;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        .board-number {
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Trickling otter stickers -->
+    <div class="otter-sticker" style="left: 10%; animation-duration: 8s; animation-delay: 0s;"><img src="images/otter.png" alt="otter"></div>
+    <div class="otter-sticker" style="left: 25%; animation-duration: 12s; animation-delay: 2s;"><img src="images/otter.png" alt="otter"></div>
+    <div class="otter-sticker" style="left: 40%; animation-duration: 10s; animation-delay: 4s;"><img src="images/otter.png" alt="otter"></div>
+    <div class="otter-sticker" style="left: 55%; animation-duration: 14s; animation-delay: 1s;"><img src="images/otter.png" alt="otter"></div>
+    <div class="otter-sticker" style="left: 70%; animation-duration: 9s; animation-delay: 3s;"><img src="images/otter.png" alt="otter"></div>
+    <div class="otter-sticker" style="left: 85%; animation-duration: 11s; animation-delay: 5s;"><img src="images/otter.png" alt="otter"></div>
+
+    <div class="container">
+        <div class="otter-logo"><img src="images/otter.png" alt="Devin Otter"></div>
+        <h1>Devin Local Dubai</h1>
+        <p class="subtitle">Carrom Bot Night</p>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+            <button type="submit" id="submitBtn">Join the Game</button>
+        </form>
+
+        <div class="result" id="result"></div>
+
+        <p class="footer"><a href="/rules" style="color: #ff9a56; text-decoration: none;">View Rules</a> • Match Rules: First to 2 wins or 5-minute time limit</p>
+    </div>
+
+    <!-- Seat otter container -->
+    <div class="seat-container" id="seatContainer"></div>
+
+    <script>
+        const form = document.getElementById('registrationForm');
+        const result = document.getElementById('result');
+        const submitBtn = document.getElementById('submitBtn');
+        const nameInput = document.getElementById('name');
+        const seatContainer = document.getElementById('seatContainer');
+        let isSubmitted = false;
+        const registeredPlayers = new Set();
+
+        function addOtterToSeat(name) {
+            const otter = document.createElement('div');
+            otter.className = 'seat-otter entering';
+
+            const img = document.createElement('img');
+            img.src = 'images/otter.png';
+            img.alt = 'Devin Otter';
+
+            const nameTag = document.createElement('div');
+            nameTag.className = 'seat-name';
+            nameTag.textContent = name;
+            nameTag.style.left = '60px';
+            nameTag.style.top = '10px';
+
+            otter.appendChild(img);
+            otter.appendChild(nameTag);
+
+            seatContainer.appendChild(otter);
+
+            // Trigger animation after a small delay
+            setTimeout(() => {
+                otter.classList.remove('entering');
+                otter.classList.add('active');
+            }, 100);
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (isSubmitted) {
+                return;
+            }
+
+            const name = nameInput.value.trim();
+
+            if (!name) {
+                showResult('Please enter your name', 'error');
+                return;
+            }
+
+            // Check if name is already registered in this session
+            if (registeredPlayers.has(name.toLowerCase())) {
+                showResult('This name has already been used on this device', 'error');
+                return;
+            }
+
+            // Disable form to prevent resubmission
+            isSubmitted = true;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registering...';
+            nameInput.disabled = true;
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showResult(`You're assigned to <div class="board-number">Table ${data.board}</div>`, 'success');
+                    submitBtn.textContent = 'Registered!';
+                    registeredPlayers.add(name.toLowerCase());
+
+                    // Add otter to seat after successful registration
+                    setTimeout(() => {
+                        addOtterToSeat(name);
+                    }, 500);
+                } else {
+                    showResult(data.error || 'Registration failed', 'error');
+                    // Re-enable on error
+                    isSubmitted = false;
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Join the Game';
+                    nameInput.disabled = false;
+                }
+            } catch (error) {
+                showResult('Connection error. Please try again.', 'error');
+                // Re-enable on error
+                isSubmitted = false;
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Join the Game';
+                nameInput.disabled = false;
+            }
+        });
+
+        function showResult(message, type) {
+            result.className = `result ${type}`;
+            result.innerHTML = message;
+        }
+    </script>
+</body>
+</html>
