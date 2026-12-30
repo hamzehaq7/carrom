@@ -3,7 +3,7 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Store players and their board assignments
 const players = [];
@@ -113,8 +113,8 @@ app.post('/api/advance', (req, res) => {
     console.log('Winners advanced to next round:', winnersData);
     console.log('Semifinal matches:', matchesData);
 
-    res.json({ 
-        message: `Advanced ${winners.length} players to next round`, 
+    res.json({
+        message: `Advanced ${winners.length} players to next round`,
         winners: winnersData,
         matches: matchesData
     });
@@ -130,7 +130,13 @@ app.post('/api/reset', (req, res) => {
     res.json({ message: 'Reset successful' });
 });
 
-app.listen(PORT, () => {
-    console.log(`Carrom Night Dubai server running at http://localhost:${PORT}`);
-    console.log(`Register players at http://localhost:${PORT}`);
-});
+// For local development
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Carrom Night Dubai server running at http://localhost:${PORT}`);
+        console.log(`Register players at http://localhost:${PORT}`);
+    });
+}
+
+// Export for Vercel
+module.exports = app;
